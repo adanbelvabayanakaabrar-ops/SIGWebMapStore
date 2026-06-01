@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>WebGIS Profesional | Peta Sebaran Fasilitas Pendidikan & Kependudukan Sleman</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f0f4f8;
+        color: #1a2c3e;
+        line-height: 1.5;
+      }
+      .top-bar {
+        background: #0f2b38;
+        background: linear-gradient(135deg, #0a1c26 0%, #123d4f 100%);
+        color: white;
+        padding: 0 32px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .navbar {
+        max-width: 1600px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+      }
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .logo-icon {
+        font-size: 2rem;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+      }
+      .title-text h1 {
+        font-size: 1.6rem;
+        font-weight: 600;
+        letter-spacing: -0.3px;
+        margin: 0;
+        line-height: 1.2;
+      }
+      .title-text p {
+        font-size: 0.8rem;
+        opacity: 0.85;
+        margin-top: 4px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .badge-covid {
+        background: #2a9d8f;
+        padding: 4px 14px;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        display: inline-block;
+        vertical-align: middle;
+        margin-left: 10px;
+      }
+      .nav-stats {
+        display: flex;
+        gap: 24px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(4px);
+        padding: 8px 20px;
+        border-radius: 60px;
+      }
+      .stat-item {
+        text-align: center;
+      }
+      .stat-number {
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+      .stat-label {
+        font-size: 0.7rem;
+        opacity: 0.8;
+      }
+      .main-container {
+        max-width: 1600px;
+        margin: 28px auto 32px;
+        padding: 0 24px;
+      }
+      .info-card {
+        background: white;
+        border-radius: 28px;
+        box-shadow:
+          0 10px 25px -5px rgba(0, 0, 0, 0.05),
+          0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        margin-bottom: 28px;
+        overflow: hidden;
+        transition: all 0.2s ease;
+      }
+      .card-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 28px;
+        background: #ffffff;
+        border-bottom: 1px solid #e9edf2;
+      }
+      .card-header h2 {
+        font-size: 1.4rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .card-header h2 i {
+        color: #2c7da0;
+        font-size: 1.5rem;
+      }
+      .legend-badge {
+        display: flex;
+        gap: 20px;
+        font-size: 0.75rem;
+        background: #f8fafc;
+        padding: 6px 16px;
+        border-radius: 40px;
+      }
+      .legend-badge span i {
+        margin-right: 5px;
+      }
+      .iframe-wrapper {
+        background: #eef2f9;
+        padding: 20px;
+        position: relative;
+      }
+      .iframe-container {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        overflow-x: auto;
+        overflow-y: auto;
+        max-width: 100%;
+        border: 1px solid #dce5ef;
+      }
+      .iframe-container iframe {
+        display: block;
+        border: none;
+        background: #fefefe;
+      }
+      .iframe-container::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      .iframe-container::-webkit-scrollbar-track {
+        background: #e2e8f0;
+        border-radius: 10px;
+      }
+      .iframe-container::-webkit-scrollbar-thumb {
+        background: #2c7da0;
+        border-radius: 10px;
+      }
+      .iframe-container::-webkit-scrollbar-thumb:hover {
+        background: #1f5e7a;
+      }
+      .footer {
+        background: #0f2b38;
+        color: #cddfe6;
+        margin-top: 40px;
+        padding: 28px 32px 24px;
+        font-size: 0.85rem;
+      }
+      .footer-inner {
+        max-width: 1600px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+      }
+      .footer-links {
+        display: flex;
+        gap: 28px;
+      }
+      .footer-links a {
+        color: #b8deff;
+        text-decoration: none;
+        transition: 0.2s;
+      }
+      .footer-links a:hover {
+        color: white;
+        text-decoration: underline;
+      }
+      .status-server {
+        background: #1e4759;
+        padding: 5px 14px;
+        border-radius: 30px;
+        font-family: monospace;
+        font-size: 0.75rem;
+      }
+      button.fullscreen-btn {
+        background: #2c7da0;
+        border: none;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 40px;
+        font-weight: 500;
+        font-size: 0.8rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.2s;
+        font-family: inherit;
+      }
+      button.fullscreen-btn:hover {
+        background: #1f5e7a;
+        transform: scale(0.98);
+      }
+      @media (max-width: 780px) {
+        .navbar {
+          flex-direction: column;
+          gap: 12px;
+          align-items: flex-start;
+        }
+        .nav-stats {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .card-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+        .top-bar {
+          padding: 0 20px;
+        }
+        .main-container {
+          padding: 0 16px;
+        }
+        .title-text h1 {
+          font-size: 1.3rem;
+        }
+      }
+      @media (max-width: 480px) {
+        .legend-badge {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar">
+      <div class="navbar">
+        <div class="logo-area">
+          <div class="logo-icon"><i class="fas fa-chalkboard-user"></i></div>
+          <div class="title-text">
+            <h1>WebGIS <span style="font-weight: 500">Sleman</span> <span class="badge-covid">Data Spasial</span></h1>
+            <p><i class="fas fa-map-marker-alt"></i> Kabupaten Sleman · Dasbor Interaktif · Data Pendidikan & Kependudukan</p>
+          </div>
+        </div>
+        <div class="nav-stats">
+          <div class="stat-item"></div>
+          <div class="stat-item"></div>
+        </div>
+      </div>
+    </div>
+    <main class="main-container">
+      <div class="info-card">
+        <div class="card-header">
+          <h2>
+            <i class="fas fa-school"></i>
+            Peta Sebaran Fasilitas Pendidikan & Kependudukan
+          </h2>
+          <div class="legend-badge">
+            <span><i class="fas fa-graduation-cap"></i> Fasilitas Pendidikan</span>
+            <span><i class="fas fa-users"></i> Kepadatan Penduduk</span>
+            <span><i class="fas fa-chart-area"></i> Luas Wilayah</span>
+          </div>
+        </div>
+        <div class="iframe-wrapper">
+          <div class="iframe-container" id="iframeContainer">
+            <iframe
+              id="webgisIframe"
+              src="http://localhost:8070/mapstore/#/dashboard/48"
+              width="1000"
+              height="800"
+              title="Dashboard WebGIS Peta Sebaran Fasilitas Pendidikan & Kependudukan Sleman"
+              loading="eager"
+              allow="geolocation; fullscreen; clipboard-write"
+            >
+              <a href="http://localhost:8070/mapstore/#/dashboard/48" target="_blank">Dashboard Pendidikan & Kependudukan Sleman</a>
+            </iframe>
+          </div>
+          <div style="display: flex; justify-content: flex-end; margin-top: 16px">
+            <button class="fullscreen-btn" id="fullscreenBtn"><i class="fas fa-expand-alt"></i> Buka Layar Penuh Dashboard</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div><i class="fas fa-copyright"></i> Praktikum SIGWeb Adan Belva Bayanaka Abrar 2026</div>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        const fullscreenBtn = document.getElementById("fullscreenBtn");
+        const iframeContainer = document.getElementById("iframeContainer");
+        const webgisIframe = document.getElementById("webgisIframe");
+        if (fullscreenBtn && iframeContainer && webgisIframe) {
+          fullscreenBtn.addEventListener("click", function () {
+            if (iframeContainer.requestFullscreen) {
+              iframeContainer.requestFullscreen().catch((error) => {
+                console.warn(`Gagal masuk mode fullscreen: ${error.message}. Membuka di tab baru sebagai fallback.`);
+                window.open(webgisIframe.src, "_blank");
+              });
+            } else if (iframeContainer.webkitRequestFullscreen) {
+              iframeContainer.webkitRequestFullscreen();
+            } else if (iframeContainer.msRequestFullscreen) {
+              iframeContainer.msRequestFullscreen();
+            } else {
+              console.info("Fullscreen API tidak didukung oleh browser ini. Membuka dashboard di tab baru.");
+              window.open(webgisIframe.src, "_blank");
+            }
+          });
+        }
+        if (webgisIframe) {
+          webgisIframe.addEventListener("load", function () {
+            console.log("Dashboard WebGIS Peta Sebaran Fasilitas Pendidikan & Kependudukan Sleman berhasil dimuat.");
+          });
+          webgisIframe.addEventListener("error", function () {
+            console.warn("Gagal memuat dashboard WebGIS Peta Sebaran Fasilitas Pendidikan & Kependudukan. Pastikan server MapStore berjalan di http://localhost:8070/mapstore/#/dashboard/48");
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
